@@ -1,4 +1,4 @@
-/* Herroepingsformulier: online indienen (database van de site), per e-mail of als PDF. */
+/* Herroepingsformulier: online indienen (via de API op Railway, of de database van de preview), per e-mail of als PDF. */
 (() => {
   const TO = 'contact@travelessentials.shop';
   const L = {
@@ -27,10 +27,12 @@
 
   document.querySelectorAll('[data-retour-form]').forEach(form => {
     const t = new Proxy({}, { get: (o, k) => (L[form.dataset.lang === 'en' && document.documentElement.lang === 'fr' ? 'fr' : form.dataset.lang] || L.nl)[k] }), msg = form.querySelector('.rf__msg');
-    /* de website-inzending werkt alleen met een gekoppelde database; anders is e-mail de enige (en dus hoofd)knop */
-    if (!(window.claude && claude.use)) { const w = form.querySelector('[data-act=web]'), m = form.querySelector('[data-act=mail]'); w.hidden = true; m.classList.remove('btn--line'); m.classList.add('btn--dark'); }
+    const viaApi = !!(window.TE_API && window.TE_post);
+    const lang = form.dataset.lang === 'en' && document.documentElement.lang === 'fr' ? 'fr' : (form.dataset.lang || 'nl');
+    /* de website-inzending werkt alleen met de API (of een gekoppelde database); anders is e-mail de enige (en dus hoofd)knop */
+    if (!viaApi && !(window.claude && claude.use)) { const w = form.querySelector('[data-act=web]'), m = form.querySelector('[data-act=mail]'); w.hidden = true; m.classList.remove('btn--line'); m.classList.add('btn--dark'); }
     const say = (text, kind) => { msg.textContent = text; msg.className = 'rf__msg' + (kind ? ' is-' + kind : ''); };
-    const data = () => { const d = Object.fromEntries(new FormData(form)); Object.keys(d).forEach(k => d[k] = String(d[k]).trim()); d.datum = today(); return d; };
+    const data = () => { const d = Object.fromEntries(new FormData(form)); Object.keys(d).forEach(k => d[k] = String(d[k]).trim()); delete d.website; d.datum = today(); return d; };
     const check = () => {
       let ok = true;
       form.querySelectorAll('[required]').forEach(el => { const bad = !el.value.trim(); el.classList.toggle('is-bad', bad); if (bad) ok = false; });
@@ -51,10 +53,16 @@
     let busy = false;
     form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (form.website && form.website.value) return;   // honeypot
       if (busy || !check()) return;
       busy = true; say(t.sending);
       const btn = form.querySelector('[data-act=web]'); btn.disabled = true;
       try {
+        if (viaApi) {
+          const j = await window.TE_post('/retour', { ...data(), lang });
+          form.reset(); say(t.ok(j.ref), 'ok');
+          return;
+        }
         const db = await Promise.race([getDb(), new Promise(r => setTimeout(() => r(null), 10000))]);
         if (!db) throw new Error('no db');
         const d = data();

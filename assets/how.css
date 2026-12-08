@@ -15,7 +15,7 @@
 .hw__more{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .hw__band{background:var(--sand);margin-top:88px;padding:88px 0}
 .hw__split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.hw__fig{margin:0;overflow:hidden;aspect-ratio:4/3;background:var(--sand-2)}
+.hw__fig{margin:0;overflow:hidden;aspect-ratio:4/5;background:var(--sand-2)}
 .hw__fig img{width:100%;height:100%;object-fit:cover}
 .hw__copy .section-title{text-align:left}
 .hw__check{list-style:none;display:grid;gap:14px;margin:26px 0 22px}

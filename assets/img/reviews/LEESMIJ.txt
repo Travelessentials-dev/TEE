@@ -1,0 +1,1 @@
+Zet hier foto's van klanten voor de reviews (zie assets/reviews.js).

@@ -64,7 +64,7 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
       <a href="shop.html">Shop</a>
       <a href="product.html?kit=her">Her</a>
       <a href="product.html?kit=him">His</a>
-      <a href="product.html?kit=her-premium">Premium</a>
+      <a href="shop.html?f=premium">Premium</a>
       <a href="index.html#duos">Duo's</a>
       <a href="hoe-het-werkt.html">Hoe het werkt</a>
       <a href="faq.html">FAQ</a>
@@ -96,6 +96,7 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
             <option>Vraag over een kit</option><option>Samenwerking of groothandel</option><option>Iets anders</option>
           </select></div>
         <div class="field"><label for="cMsg">Bericht</label><textarea id="cMsg" name="message" required></textarea></div>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="btn btn--dark" type="submit">Verstuur bericht</button>
         <p class="form__msg" id="cFeedback" aria-live="polite"></p>
       </form>
@@ -122,6 +123,7 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
       <div class="social">
       <a href="https://www.facebook.com/people/Travelessentials/61595457724055/" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H7.5v3.5H10V22h4V11.5h2.8l.5-3.5H14Z"/></svg></a>
       <a href="https://www.instagram.com/travelessentials_worldwide/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM16.5 2h-9A5.5 5.5 0 0 0 2 7.5v9A5.5 5.5 0 0 0 7.5 22h9a5.5 5.5 0 0 0 5.5-5.5v-9A5.5 5.5 0 0 0 16.5 2Zm3.7 14.5a3.7 3.7 0 0 1-3.7 3.7h-9a3.7 3.7 0 0 1-3.7-3.7v-9a3.7 3.7 0 0 1 3.7-3.7h9a3.7 3.7 0 0 1 3.7 3.7v9Z"/></svg></a>
+      <a href="https://www.tiktok.com/@travelessentials_worldwide" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V8.9a6.3 6.3 0 1 0 5.4 6.3V8.6a7.9 7.9 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6Z"/></svg></a>
       
     </div>
     </div>
@@ -153,7 +155,7 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
     <button class="panel__x" data-close aria-label="Menu sluiten">×</button>
   </div>
   <div class="panel__body">
-    <div class="menu__kits"><a href="product.html?kit=her"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1043/1964/8092/files/zonnige_transparante_toilettas_kleurgetrouw_lossless-2.webp" alt=""><span>Her</span></a><a href="product.html?kit=him"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1043/1964/8092/files/travelessentials_herenkit-2.webp" alt=""><span>His</span></a><a href="product.html?kit=her-premium"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1043/1964/8092/files/transparante_toilettas_in_warme_badkamerzon.webp" alt=""><span>Premium</span></a><a href="index.html#duos"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1043/1964/8092/files/shopify_set_2-2-2.webp" alt=""><span>Duo's</span></a></div>
+    <div class="menu__kits"><a href="product.html?kit=her"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1043/1964/8092/files/zonnige_transparante_toilettas_kleurgetrouw_lossless-2.webp" alt=""><span>Her</span></a><a href="product.html?kit=him"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1043/1964/8092/files/travelessentials_herenkit-2.webp" alt=""><span>His</span></a><a href="shop.html?f=premium"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1043/1964/8092/files/transparante_toilettas_in_warme_badkamerzon.webp" alt=""><span>Premium</span></a><a href="index.html#duos"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/1043/1964/8092/files/shopify_set_2-2-2.webp" alt=""><span>Duo's</span></a></div>
     <nav class="menu__links" aria-label="Mobiel menu">
       <a href="shop.html">Shop</a>
       <a href="index.html#aanbod">Duo's &amp; aanbiedingen <span>Nu in de aanbieding</span></a>
@@ -196,6 +198,7 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
 <script>
 (() => {
   const f = document.getElementById('contactForm'), out = document.getElementById('cFeedback');
+  let busy = false;
   f.addEventListener('submit', e => {
     e.preventDefault();
     const name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
@@ -203,16 +206,31 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
     bad.forEach(([el, b]) => el.setAttribute('aria-invalid', b));
     const first = bad.find(x => x[1]);
     if (first) { out.className = 'form__msg err'; out.textContent = 'Vul je naam, een geldig e-mailadres en je bericht in.'; first[0].focus(); return; }
-    /* PLACEHOLDER: er is nog geen formulierdienst gekoppeld. Tot dan opent het formulier een e-mail. */
-    const body = msg + '\n\n' + name + '\n' + email + (f.order.value.trim() ? '\n#' + f.order.value.trim().replace(/^#/, '') : '');
-    location.href = 'mailto:contact@travelessentials.shop?subject=' + encodeURIComponent(f.subject.value) + '&body=' + encodeURIComponent(body);
-    out.className = 'form__msg ok';
-    out.textContent = 'Je e-mailprogramma opent met je bericht. Verstuur het daar en we nemen zo snel mogelijk contact op.';
+    if (f.website.value) return;   // honeypot: alleen spambots vullen dit verborgen veld in
+    if (busy) return;
+    const order = f.order.value.trim().replace(/^#/, '');
+    const btn = f.querySelector('[type=submit]');
+    busy = true; btn.disabled = true;
+    out.className = 'form__msg'; out.textContent = 'Bezig met versturen…';
+    /* eerst via de website (API op Railway); lukt dat niet, dan opent het e-mailprogramma met het bericht */
+    (window.TE_post ? window.TE_post('/contact', { name, email, order, subject: f.subject.value, message: msg }) : Promise.reject(new Error('geen api')))
+      .then(() => {
+        f.reset();
+        out.className = 'form__msg ok';
+        out.textContent = 'Bedankt, je bericht is verstuurd. We antwoorden zo snel mogelijk per e-mail.';
+      })
+      .catch(() => {
+        const body = msg + '\n\n' + name + '\n' + email + (order ? '\n#' + order : '');
+        location.href = 'mailto:contact@travelessentials.shop?subject=' + encodeURIComponent(f.subject.value) + '&body=' + encodeURIComponent(body);
+        out.className = 'form__msg ok';
+        out.textContent = 'Je e-mailprogramma opent met je bericht. Verstuur het daar en we nemen zo snel mogelijk contact op.';
+      })
+      .finally(() => { busy = false; btn.disabled = false; });
   });
 })();
 </script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/i18n.js?v=20261204d"></script>
-<script src="assets/site.js?v=20261204f"></script>
+<script src="assets/i18n.js?v=20261207a"></script>
+<script src="assets/site.js?v=20261207b"></script>
 </body>
 </html>

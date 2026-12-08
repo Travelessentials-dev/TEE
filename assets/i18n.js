@@ -41,7 +41,7 @@
     'Morgen verzonden': 'Shipped tomorrow', 'Bestel voor 22:00': 'Order before 22:00',
     'Handbagage-proof': 'Hand-luggage-proof', 'Door de security in één blik': 'Through security at a glance',
     // reviews
-    'Klantbeoordelingen': 'Customer reviews', 'Uitstekend': 'Excellent',
+    'Klantbeoordelingen': 'Customer reviews', 'Uitstekend': 'Excellent', 'Zeer goed': 'Very good', 'Schrijf een review': 'Write a review', 'Lees onze reviews': 'Read our reviews', 'Nog geen reviews. Heb je een kit gekocht? Laat het weten op': 'No reviews yet. Bought a kit? Let us know on', 'Nog geen reviews. Heb je een kit gekocht?': 'No reviews yet. Bought a kit?', 'Laat ons weten wat je ervan vond.': 'Let us know what you thought.',
     '4,8 van 5 sterren': '4.8 out of 5 stars', '4,8 op basis van 1.200+ reviews op': '4.8 based on 1,200+ reviews on',
     '5 sterren': '5 stars', '4 sterren': '4 stars', '✓ Geverifieerd': '✓ Verified',
     'Nooit meer last-minute flesjes kopen': 'No more last-minute bottle shopping',
@@ -302,6 +302,9 @@
     'Samenwerking of groothandel': 'Partnership or wholesale', 'Iets anders': 'Something else',
     'Vul je naam, een geldig e-mailadres en je bericht in.': 'Please fill in your name, a valid email address and your message.',
     'Je e-mailprogramma opent met je bericht. Verstuur het daar en we nemen zo snel mogelijk contact op.': 'Your email app opens with your message. Send it from there and we will get back to you as soon as we can.',
+    'Bezig met versturen…': 'Sending…',
+    'Bedankt, je bericht is verstuurd. We antwoorden zo snel mogelijk per e-mail.': 'Thank you, your message has been sent. We will reply by email as soon as we can.',
+    'Bedankt, je aanvraag is verstuurd. We mailen je zo snel mogelijk een voorstel.': 'Thank you, your request has been sent. We will email you a proposal as soon as we can.',
     'Besteld voor 22:00 uur, volgende dag verzonden.': 'Order before 22:00, shipped the next day.',
     'Misschien staat je antwoord er al tussen.': 'Your answer may already be there.', 'Bekijk de FAQ': 'View the FAQ',
     '14 dagen bedenktijd op ongeopende kits.': '14 day cooling-off period on unopened kits.',
@@ -380,6 +383,8 @@
     [/^Verwijder (.+)$/, 'Remove $1'], [/^(.+) onderweg$/, '$1 on the road'],
     [/^Vanaf (€[\d,]+) per kit$/, 'From $1 per kit'], [/^(€[\d,]+) · Duo-deal$/, '$1 · Duo deal'], [/^Je bespaart (€[\d,]+)$/, 'You save $1'],
     [/^(\d+)u (\d+)m$/, '$1h $2m'],
+    [/^(\d),(\d) op basis van (\d+) (reviews?)$/, '$1.$2 based on $3 $4'], [/^uit (\d+) (reviews?)$/, 'from $1 $2'],
+    [/^(\d) van 5 sterren$/, '$1 out of 5 stars'], [/^Foto van (.+) met de kit$/, 'Photo of $1 with the kit'], [/^(\d),(\d)(\/5)?$/, '$1.$2$3'],
     [/^(\d+) producten per kit$/, '$1 products per kit'], [/^· samen (€[\d,]+)$/, '· together $1'], [/^· je bespaart (€[\d,]+)$/, '· you save $1'],
     [/^(\d+) producten$/, '$1 products'],
     [/^(\d)× (.+)$/, (m, n, t) => n + '× ' + (D[t] || t)],
@@ -503,7 +508,7 @@
     document.documentElement.lang = 'fr';   // scripts render English until the French list is in
     window.TE_I18N_FR = start;
     const sc = document.createElement('script');
-    sc.src = ME ? ME.replace(/i18n\.js(\?.*)?$/, 'i18n-fr.js?v=20261204d') : 'assets/i18n-fr.js?v=20261204d';
+    sc.src = ME ? ME.replace(/i18n\.js(\?.*)?$/, 'i18n-fr.js?v=20261207a') : 'assets/i18n-fr.js?v=20261207a';
     document.head.appendChild(sc);
   }
 })();

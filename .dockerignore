@@ -1,0 +1,13 @@
+# Wat NIET mee online gaat op de website (www.travelessentials.shop).
+# De API-dienst op Railway bouwt alleen uit de map api/ en heeft hier geen last van.
+api/
+_preview/
+.claude/
+.git/
+.github/
+*.md
+.probe
+.DS_Store
+.env
+.env.*
+.dockerignore

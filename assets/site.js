@@ -1,4 +1,23 @@
 /* TravelEssentials: shared behaviour for every page */
+
+/* ---------- API: de kleine server (map api/) die formulieren en inschrijvingen naar Resend stuurt ----------
+   Vul hieronder het adres van de API-dienst op Railway in (Settings > Networking > domein), zonder / op het einde,
+   bv. 'https://api-production-1234.up.railway.app'. Leeg = de formulieren openen het e-mailprogramma.
+   De Resend-sleutel zelf staat nooit in dit bestand, alleen in Railway. */
+window.TE_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://api-production-45cd3a7e.up.railway.app';
+/* verstuurt een formulier naar de API; gooit een fout als dat niet lukt (dan valt het formulier terug op e-mail) */
+window.TE_post = async (path, data) => {
+  if (!window.TE_API) throw new Error('geen api');
+  const lang = (document.documentElement.lang || 'nl').slice(0, 2);
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 15000);
+  try {
+    const r = await fetch(window.TE_API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang, ...data }), signal: ctrl.signal });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error('api ' + r.status);
+    return j;
+  } finally { clearTimeout(timer); }
+};
+
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -346,9 +365,7 @@
   const POP = { code: 'WELKOM10', pct: 10, key: 'te_pop_v1', img: 'assets/img/fotos/IMG_7642', auto: true };
   const isMail = v => /^\S+@\S+\.\S+$/.test(v);
   const track = (ev, data, custom) => { try { window.fbq && window.fbq(custom ? 'trackCustom' : 'track', ev, data || {}); } catch (e) {} };
-  /* Adres van de kleine server (map api/) die inschrijvingen naar Resend stuurt.
-     Leeg laten = alleen Shopify. De Resend-sleutel zelf staat nooit in dit bestand. */
-  const SUB_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : '';
+  const SUB_API = window.TE_API;
   const toShopify = async email => {
     const pw = Array.from(crypto.getRandomValues(new Uint8Array(18)), b => b.toString(36)).join('');
     const d = await gql(`mutation ($i: CustomerCreateInput!) { customerCreate(input: $i) { customer { id } customerUserErrors { code } } }`,
@@ -618,19 +635,24 @@
 })();
 
 /* ---------- Trustpilot ----------
-   Vul je Business Unit ID in (Trustpilot Business > Integraties > TrustBox).
-   Leeg = de site toont gewone links naar Trustpilot, zonder sterren of cijfers.
+   De Business Unit ID vul je in bovenaan assets/reviews.js (window.TE_TRUSTPILOT).
+   Leeg = de site toont de eigen reviewlijst en een knop naar Trustpilot.
    De template-ID's kan je vervangen door de TrustBox die je in Trustpilot kiest. */
 (() => {
-  const TP = { id: '', domain: 'travelessentials.shop', micro: '5419b6ffb0d04a076446a9af', list: '53aa8912dec7e10d38f59f36' };
+  const C = window.TE_TRUSTPILOT || {};
+  const TP = { id: C.id || '', domain: C.domain || 'travelessentials.shop', micro: '5419b6ffb0d04a076446a9af', list: '53aa8912dec7e10d38f59f36' };
   if (!TP.id) return;
-  const en = /^(en|fr)$/.test(document.documentElement.lang);
+  const L = document.documentElement.lang, en = /^(en|fr)$/.test(L);
   document.querySelectorAll('[data-tp]').forEach(el => {
     const t = el.dataset.tp, w = document.createElement('div');
     w.className = 'trustpilot-widget';
-    Object.assign(w.dataset, { locale: document.documentElement.lang === 'fr' ? 'fr-BE' : en ? 'en-GB' : 'nl-NL', templateId: TP[t], businessunitId: TP.id, styleHeight: t === 'micro' ? '24px' : '240px', styleWidth: '100%', theme: 'light' });
+    Object.assign(w.dataset, { locale: L === 'fr' ? 'fr-BE' : en ? 'en-GB' : 'nl-NL', templateId: TP[t], businessunitId: TP.id, styleHeight: t === 'micro' ? '24px' : '240px', styleWidth: '100%', theme: 'light' });
     w.innerHTML = `<a href="https://nl.trustpilot.com/review/${TP.domain}" target="_blank" rel="noopener">Trustpilot</a>`;
-    el.replaceChildren(w); el.classList.add('tp-live');
+    if (el.tagName === 'A') {   // geen widget binnen een link: vervang het badge-linkje door een blok met dezelfde opmaak
+      const box = document.createElement('div');
+      box.className = el.className + ' tp-live'; box.style.cssText = el.getAttribute('style') || '';
+      box.append(w); el.replaceWith(box);
+    } else { el.replaceChildren(w); el.classList.add('tp-live'); }
   });
   const s = document.createElement('script');
   s.src = 'https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js'; s.async = true;

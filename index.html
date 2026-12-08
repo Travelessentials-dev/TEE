@@ -66,7 +66,7 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
       <a href="shop.html">Shop</a>
       <a href="product.html?kit=her">Her</a>
       <a href="product.html?kit=him">His</a>
-      <a href="product.html?kit=her-premium">Premium</a>
+      <a href="shop.html?f=premium">Premium</a>
       <a href="index.html#duos">Duo's</a>
       <a href="hoe-het-werkt.html">Hoe het werkt</a>
       <a href="faq.html">FAQ</a>
@@ -85,9 +85,9 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
   <section class="hero" id="top" data-buybar-after>
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <a href="#reviews" class="hero__rating" data-reveal style="--d:.1s">
+        <a href="#reviews" class="hero__rating" data-rating="hero" data-reveal style="--d:.1s">
           <span class="stars stars--sm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <span><b>4,8/5</b> uit 1.200+ reviews</span>
+          <span data-rating-text></span>
         </a>
         <h1><span class="line"><span style="--d:.15s">Je reiskit,</span></span><span class="line"><span style="--d:.27s">al ingepakt</span></span></h1>
         <p class="hero__lead" data-reveal style="--d:.45s">Een doorzichtige toilettas, gevuld met alle verzorging die je onderweg nodig hebt. Gewoon in je handbagage stoppen en vertrekken.</p>
@@ -118,44 +118,13 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
   </section>
 
   <!-- 2. TRUST -->
-  <!-- PLACEHOLDER: score, aantal en reviews hieronder zijn voorbeelden. Vervang door de echte Trustpilot TrustBox-widget voor livegang. -->
-  <section class="trust" id="reviews" aria-label="Klantbeoordelingen">
+  <!-- Reviews komen uit assets/reviews.js: vul daar echte reviews in. -->
+  <section class="trust" id="reviews" aria-label="Klantbeoordelingen" data-reviews>
     <div class="wrap">
       <h2 class="sr-only">Reviews van klanten</h2>
-      <div class="trust__top" data-reveal>
-        <span class="trust__score">Uitstekend</span>
-        <span class="stars" role="img" aria-label="4,8 van 5 sterren"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="trust__meta">4,8 op basis van 1.200+ reviews op</span>
-        <span class="tp-logo">Trustpilot</span>
-      </div>
-      <div class="reviews" id="revRail" data-rail data-stagger>
-        <article class="review" data-reveal>
-          <span class="stars stars--sm" role="img" aria-label="5 sterren"><i></i><i></i><i></i><i></i><i></i></span>
-          <h3>Nooit meer last-minute flesjes kopen</h3>
-          <p>Besteld op dinsdag, donderdag in huis. Ging zo mee in mijn handbagage naar Barcelona.</p>
-          <footer><b>Sarah V.</b><span class="verified">✓ Geverifieerd</span></footer>
-        </article>
-        <article class="review" data-reveal>
-          <span class="stars stars--sm" role="img" aria-label="5 sterren"><i></i><i></i><i></i><i></i><i></i></span>
-          <h3>Ideaal voor korte citytrips</h3>
-          <p>Alles zit erin en je ziet meteen wat je hebt. Bij de security moest ik niets uitpakken.</p>
-          <footer><b>Thomas D.</b><span class="verified">✓ Geverifieerd</span></footer>
-        </article>
-        <article class="review" data-reveal>
-          <span class="stars stars--sm" role="img" aria-label="5 sterren"><i></i><i></i><i></i><i></i><i></i></span>
-          <h3>Drie kits voor het hele gezin</h3>
-          <p>Voor iedereen een eigen tas, scheelt echt gedoe in de badkamer op vakantie.</p>
-          <footer><b>Lien M.</b><span class="verified">✓ Geverifieerd</span></footer>
-        </article>
-        <article class="review" data-reveal>
-          <span class="stars stars--sm" role="img" aria-label="4 sterren"><i></i><i></i><i></i><i></i><i style="background:#dcdce6"></i></span>
-          <h3>Mooi cadeau</h3>
-          <p>Gegeven aan mijn vriend voor zijn eerste zakenreis. Netjes verpakt en snel geleverd.</p>
-          <footer><b>Nora B.</b><span class="verified">✓ Geverifieerd</span></footer>
-        </article>
-      </div>
+      <div class="trust__top" data-reveal></div>
+      <div class="reviews" id="revRail" data-rail data-stagger></div>
       <div class="dots" data-dots="revRail"></div>
-      <p class="placeholder-note">Voorbeeldreviews in dit ontwerp. Live komt hier de Trustpilot-widget.</p>
     </div>
   </section>
 
@@ -425,6 +394,7 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
       <div class="social">
       <a href="https://www.facebook.com/people/Travelessentials/61595457724055/" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H7.5v3.5H10V22h4V11.5h2.8l.5-3.5H14Z"/></svg></a>
       <a href="https://www.instagram.com/travelessentials_worldwide/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM16.5 2h-9A5.5 5.5 0 0 0 2 7.5v9A5.5 5.5 0 0 0 7.5 22h9a5.5 5.5 0 0 0 5.5-5.5v-9A5.5 5.5 0 0 0 16.5 2Zm3.7 14.5a3.7 3.7 0 0 1-3.7 3.7h-9a3.7 3.7 0 0 1-3.7-3.7v-9a3.7 3.7 0 0 1 3.7-3.7h9a3.7 3.7 0 0 1 3.7 3.7v9Z"/></svg></a>
+      <a href="https://www.tiktok.com/@travelessentials_worldwide" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V8.9a6.3 6.3 0 1 0 5.4 6.3V8.6a7.9 7.9 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6Z"/></svg></a>
       
     </div>
     </div>
@@ -469,7 +439,7 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
     <button class="panel__x" data-close aria-label="Menu sluiten">×</button>
   </div>
   <div class="panel__body">
-    <div class="menu__kits"><a href="product.html?kit=her"><img loading="lazy" src="assets/img/fotos/IMG_7678-klein.webp" alt=""><span>Her</span></a><a href="product.html?kit=him"><img loading="lazy" src="assets/img/fotos/IMG_7633-klein.webp" alt=""><span>His</span></a><a href="product.html?kit=her-premium"><img loading="lazy" src="assets/img/fotos/IMG_7642-klein.webp" alt=""><span>Premium</span></a><a href="index.html#duos"><img loading="lazy" src="assets/img/fotos/IMG_7643-klein.webp" alt=""><span>Duo's</span></a></div>
+    <div class="menu__kits"><a href="product.html?kit=her"><img loading="lazy" src="assets/img/fotos/IMG_7678-klein.webp" alt=""><span>Her</span></a><a href="product.html?kit=him"><img loading="lazy" src="assets/img/fotos/IMG_7633-klein.webp" alt=""><span>His</span></a><a href="shop.html?f=premium"><img loading="lazy" src="assets/img/fotos/IMG_7642-klein.webp" alt=""><span>Premium</span></a><a href="index.html#duos"><img loading="lazy" src="assets/img/fotos/IMG_7643-klein.webp" alt=""><span>Duo's</span></a></div>
     <nav class="menu__links" aria-label="Mobiel menu">
       <a href="shop.html">Shop</a>
       <a href="index.html#aanbod">Duo's &amp; aanbiedingen <span>Nu in de aanbieding</span></a>
@@ -510,7 +480,8 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
 </aside>
 
 <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script defer src="assets/i18n.js?v=20261204d"></script>
-<script defer src="assets/site.js?v=20261204f"></script>
+<script defer src="assets/reviews.js?v=20261205c"></script>
+<script defer src="assets/i18n.js?v=20261207a"></script>
+<script defer src="assets/site.js?v=20261207b"></script>
 </body>
 </html>

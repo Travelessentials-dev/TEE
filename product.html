@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:wght@400;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="assets/site.css?v=20261204b">
-<link rel="stylesheet" href="assets/product.css?v=20261204a">
+<link rel="stylesheet" href="assets/product.css?v=20261205a">
 <!-- Meta Pixel: laadt pas nadat de bezoeker "Akkoord" koos in de cookiemelding (assets/site.js) -->
 <script>
 window.tePixel=function(){if(window.fbq)return;
@@ -62,7 +62,7 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
       <a href="shop.html">Shop</a>
       <a href="product.html?kit=her">Her</a>
       <a href="product.html?kit=him">His</a>
-      <a href="product.html?kit=her-premium">Premium</a>
+      <a href="shop.html?f=premium">Premium</a>
       <a href="index.html#duos">Duo's</a>
       <a href="hoe-het-werkt.html">Hoe het werkt</a>
       <a href="faq.html">FAQ</a>
@@ -94,9 +94,9 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
 
       <!-- BUY BOX -->
       <div class="buy">
-        <a href="#reviews" class="buy__rating" data-reveal>
+        <a href="#reviews" class="buy__rating" data-rating="buy" data-reveal>
           <span class="stars stars--sm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <span><b>4,8</b> <u>1.200+ reviews</u></span>
+          <span data-rating-text></span>
         </a>
         <h1 id="pName">Her Essentials</h1>
         <p class="buy__sub" id="pSub"></p>
@@ -183,24 +183,13 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
   </section>
 
   <!-- REVIEWS -->
-  <!-- PLACEHOLDER: voorbeeldreviews. Vervang door de Trustpilot-widget. -->
-  <section class="trust" id="reviews" aria-label="Klantbeoordelingen">
+  <!-- Reviews komen uit assets/reviews.js: vul daar echte reviews in. -->
+  <section class="trust" id="reviews" aria-label="Klantbeoordelingen" data-reviews>
     <div class="wrap">
       <h2 class="sr-only">Reviews van klanten</h2>
-      <div class="trust__top" data-reveal>
-        <span class="trust__score">Uitstekend</span>
-        <span class="stars" role="img" aria-label="4,8 van 5 sterren"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="trust__meta">4,8 op basis van 1.200+ reviews op</span>
-        <span class="tp-logo">Trustpilot</span>
-      </div>
-      <div class="reviews" id="revRail" data-rail data-stagger>
-        <article class="review" data-reveal><span class="stars stars--sm"><i></i><i></i><i></i><i></i><i></i></span><h3>Precies wat ik nodig had</h3><p>Alles zat erin, ik heb onderweg niets moeten bijkopen.</p><footer><b>Sarah V.</b><span>✓ Geverifieerd</span></footer></article>
-        <article class="review" data-reveal><span class="stars stars--sm"><i></i><i></i><i></i><i></i><i></i></span><h3>Snel geleverd</h3><p>Avond besteld, twee dagen later in de bus. Netjes verpakt.</p><footer><b>Thomas D.</b><span>✓ Geverifieerd</span></footer></article>
-        <article class="review" data-reveal><span class="stars stars--sm"><i></i><i></i><i></i><i></i><i></i></span><h3>Security in één keer</h3><p>Tas eruit, door de scanner, klaar. Geen gedoe met zakjes.</p><footer><b>Lien M.</b><span>✓ Geverifieerd</span></footer></article>
-        <article class="review" data-reveal><span class="stars stars--sm"><i></i><i></i><i></i><i></i><i style="background:#dcdce6"></i></span><h3>Mooi als cadeau</h3><p>Gegeven voor een eerste zakenreis, viel heel goed in de smaak.</p><footer><b>Nora B.</b><span>✓ Geverifieerd</span></footer></article>
-      </div>
+      <div class="trust__top" data-reveal></div>
+      <div class="reviews" id="revRail" data-rail data-stagger></div>
       <div class="dots" data-dots="revRail"></div>
-      <p class="placeholder-note">Voorbeeldreviews in dit ontwerp. Live komt hier de Trustpilot-widget.</p>
     </div>
   </section>
 
@@ -238,6 +227,7 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
       <div class="social">
       <a href="https://www.facebook.com/people/Travelessentials/61595457724055/" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H7.5v3.5H10V22h4V11.5h2.8l.5-3.5H14Z"/></svg></a>
       <a href="https://www.instagram.com/travelessentials_worldwide/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM16.5 2h-9A5.5 5.5 0 0 0 2 7.5v9A5.5 5.5 0 0 0 7.5 22h9a5.5 5.5 0 0 0 5.5-5.5v-9A5.5 5.5 0 0 0 16.5 2Zm3.7 14.5a3.7 3.7 0 0 1-3.7 3.7h-9a3.7 3.7 0 0 1-3.7-3.7v-9a3.7 3.7 0 0 1 3.7-3.7h9a3.7 3.7 0 0 1 3.7 3.7v9Z"/></svg></a>
+      <a href="https://www.tiktok.com/@travelessentials_worldwide" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V8.9a6.3 6.3 0 1 0 5.4 6.3V8.6a7.9 7.9 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6Z"/></svg></a>
       
     </div>
     </div>
@@ -281,7 +271,7 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
     <button class="panel__x" data-close aria-label="Menu sluiten">×</button>
   </div>
   <div class="panel__body">
-    <div class="menu__kits"><a href="product.html?kit=her"><img loading="lazy" src="assets/img/fotos/IMG_7678-klein.webp" alt=""><span>Her</span></a><a href="product.html?kit=him"><img loading="lazy" src="assets/img/fotos/IMG_7633-klein.webp" alt=""><span>His</span></a><a href="product.html?kit=her-premium"><img loading="lazy" src="assets/img/fotos/IMG_7642-klein.webp" alt=""><span>Premium</span></a><a href="index.html#duos"><img loading="lazy" src="assets/img/fotos/IMG_7643-klein.webp" alt=""><span>Duo's</span></a></div>
+    <div class="menu__kits"><a href="product.html?kit=her"><img loading="lazy" src="assets/img/fotos/IMG_7678-klein.webp" alt=""><span>Her</span></a><a href="product.html?kit=him"><img loading="lazy" src="assets/img/fotos/IMG_7633-klein.webp" alt=""><span>His</span></a><a href="shop.html?f=premium"><img loading="lazy" src="assets/img/fotos/IMG_7642-klein.webp" alt=""><span>Premium</span></a><a href="index.html#duos"><img loading="lazy" src="assets/img/fotos/IMG_7643-klein.webp" alt=""><span>Duo's</span></a></div>
     <nav class="menu__links" aria-label="Mobiel menu">
       <a href="shop.html">Shop</a>
       <a href="index.html#aanbod">Duo's &amp; aanbiedingen <span>Nu in de aanbieding</span></a>
@@ -649,7 +639,8 @@ document.addEventListener('te:live', e => {
 });
 </script>
 <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script defer src="assets/i18n.js?v=20261204d"></script>
-<script defer src="assets/site.js?v=20261204f"></script>
+<script defer src="assets/reviews.js?v=20261205c"></script>
+<script defer src="assets/i18n.js?v=20261207a"></script>
+<script defer src="assets/site.js?v=20261207b"></script>
 </body>
 </html>
