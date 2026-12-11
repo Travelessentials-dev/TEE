@@ -29,7 +29,10 @@ const TO = process.env.CONTACT_TO || 'contact@travelessentials.shop';
 const CODE = process.env.PROMO_CODE || 'WELKOM10';
 const PCT = process.env.PROMO_PCT || '10';
 const SITE = 'https://www.travelessentials.shop';
-const AI_KEY = process.env.ANTHROPIC_API_KEY || '';
+/* sleutel opschonen: spaties, enters en aanhalingstekens die bij het plakken meekomen */
+const AI_KEY = String(process.env.ANTHROPIC_API_KEY || '').replace(/^[\s"'`]+|[\s"'`]+$/g, '');
+/* alleen de vorm controleren, nooit de sleutel zelf tonen */
+const AI_KEY_SHAPE = !AI_KEY ? 'leeg' : AI_KEY.startsWith('${{') ? 'verwijzing niet opgelost' : AI_KEY.startsWith('sk-ant-api') ? 'ok' : AI_KEY.startsWith('sk-ant-') ? 'geen API-sleutel (sk-ant-api... verwacht)' : 'onbekend formaat';
 const AI_MODEL = process.env.CHAT_MODEL || 'claude-haiku-5-5';
 const ORIGINS = new Set([SITE, 'https://travelessentials.shop', 'https://travel-essentials-production.up.railway.app']
   .concat((process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)));
@@ -210,7 +213,7 @@ const ROUTES = {
 http.createServer(async (req, res) => {
   const origin = req.headers.origin || '';
   const path = req.url.split('?')[0];
-  if (req.method === 'GET' && (path === '/' || path === '/health')) return send(res, 200, { ok: true, resend: !!KEY, from: !!FROM, to: TO, chat: !!AI_KEY }, origin);
+  if (req.method === 'GET' && (path === '/' || path === '/health')) return send(res, 200, { ok: true, resend: !!KEY, from: !!FROM, to: TO, chat: !!AI_KEY, chatKey: AI_KEY_SHAPE, chatKeyLength: AI_KEY.length }, origin);
   if (path === '/chat') {
     if (req.method === 'OPTIONS') return send(res, okOrigin(origin) ? 204 : 403, null, origin);
     if (req.method !== 'POST') return send(res, 405, { error: 'method' }, origin);
@@ -248,4 +251,4 @@ http.createServer(async (req, res) => {
     console.error(path, e.message);
     return send(res, 502, { error: 'resend' }, origin);
   }
-}).listen(process.env.PORT || 8787, () => console.log('api op poort ' + (process.env.PORT || 8787)));
+}).listen(process.env.PORT || 8787, () => console.log('api op poort ' + (process.env.PORT || 8787) + ' · chatsleutel: ' + AI_KEY_SHAPE));
