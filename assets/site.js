@@ -856,3 +856,103 @@ window.TE_post = async (path, data) => {
     if ((e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) || ((e.metaKey || e.ctrlKey) && e.key === 'k')) open(e);
   });
 })();
+
+/* ---------- chatbot: beantwoordt vragen automatisch via de API (route /chat, met Claude) ----------
+   Wat de bot weet, staat in api/kennis.js. Lukt de chat niet, dan verwijst hij naar het contactformulier. */
+(() => {
+  if (!window.TE_API || document.querySelector('.tchat')) return;
+  const T = {
+    nl: { open: 'Stel je vraag', title: 'Vragen? We helpen je meteen', sub: 'Automatische assistent · antwoordt direct', hi: 'Hoi! Ik help je graag met vragen over onze kits, de inhoud, verzending, retour of wat er mee mag in je handbagage. Wat wil je weten?', ph: 'Typ je vraag…', send: 'Verstuur', close: 'Sluiten', busy: 'Even denken…', err: 'Sorry, dat lukt nu even niet. Stuur je vraag via het contactformulier: https://www.travelessentials.shop/contact.html', note: 'Automatische antwoorden. Voor je bestelling: contactformulier.', q: ['Wat zit er in Her Premium?', 'Mag de kit mee in de handbagage?', 'Wanneer wordt mijn bestelling verzonden?'] },
+    en: { open: 'Ask a question', title: 'Questions? We help right away', sub: 'Automatic assistant · answers instantly', hi: 'Hi! I am happy to help with questions about our kits, what is inside, shipping, returns or what you can take in your hand luggage. What would you like to know?', ph: 'Type your question…', send: 'Send', close: 'Close', busy: 'Thinking…', err: 'Sorry, that does not work right now. Please send your question through the contact form: https://www.travelessentials.shop/contact.html', note: 'Automatic answers. About your order: contact form.', q: ['What is in Her Premium?', 'Can the kit go in hand luggage?', 'When will my order ship?'] },
+    fr: { open: 'Posez votre question', title: 'Des questions ? On vous aide tout de suite', sub: 'Assistant automatique · répond immédiatement', hi: 'Bonjour ! Je réponds volontiers à vos questions sur nos trousses, leur contenu, la livraison, les retours ou ce que vous pouvez emporter en cabine. Que souhaitez-vous savoir ?', ph: 'Tapez votre question…', send: 'Envoyer', close: 'Fermer', busy: 'Un instant…', err: 'Désolé, cela ne fonctionne pas pour le moment. Envoyez votre question via le formulaire de contact : https://www.travelessentials.shop/contact.html', note: 'Réponses automatiques. Pour votre commande : formulaire de contact.', q: ['Que contient Her Premium ?', 'La trousse est-elle autorisée en cabine ?', 'Quand ma commande sera-t-elle expédiée ?'] }
+  };
+  const lang = () => { const l = (document.documentElement.lang || 'nl').slice(0, 2); return T[l] ? l : 'nl'; };
+  const KEY = 'te_chat';
+  let msgs = [];
+  try { msgs = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) { msgs = []; }
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-20))); } catch (e) {} };
+
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  /* tekst veilig tonen, met klikbare links */
+  const fill = (node, text) => {
+    node.textContent = '';
+    String(text).split(/(https?:\/\/[^\s<>()]+[^\s<>().,!?;:])/g).forEach((part, i) => {
+      if (i % 2) { const a = el('a', null, part.replace(/^https:\/\/www\.travelessentials\.shop\//, '')); a.href = part; if (!/travelessentials\.shop/.test(part)) { a.target = '_blank'; a.rel = 'noopener'; } node.appendChild(a); }
+      else node.appendChild(document.createTextNode(part));
+    });
+  };
+
+  const root = el('div', 'tchat');
+  const btn = el('button', 'tchat__btn'); btn.type = 'button';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 3 13.5"/></svg><span></span>';
+  const box = el('div', 'tchat__box'); box.hidden = true; box.setAttribute('role', 'dialog');
+  const head = el('div', 'tchat__head');
+  const ht = el('div'); const h = el('b'); const s = el('small'); ht.append(h, s);
+  const x = el('button', 'tchat__x', '×'); x.type = 'button';
+  head.append(ht, x);
+  const log = el('div', 'tchat__log'); log.setAttribute('aria-live', 'polite');
+  const chips = el('div', 'tchat__chips');
+  const form = el('form', 'tchat__form');
+  const input = el('textarea'); input.rows = 1; input.maxLength = 1000;
+  const go = el('button', 'tchat__go'); go.type = 'submit';
+  go.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+  form.append(input, go);
+  const note = el('p', 'tchat__note');
+  box.append(head, log, chips, form, note);
+  root.append(box, btn);
+  document.body.appendChild(root);
+
+  const bubble = (role, text) => { const b = el('div', 'tchat__msg tchat__msg--' + (role === 'user' ? 'me' : 'bot')); fill(b, text); log.appendChild(b); log.scrollTop = log.scrollHeight; return b; };
+  const render = () => {
+    const t = T[lang()];
+    btn.querySelector('span').textContent = t.open; btn.setAttribute('aria-label', t.open);
+    h.textContent = t.title; s.textContent = t.sub; x.setAttribute('aria-label', t.close);
+    input.placeholder = t.ph; go.setAttribute('aria-label', t.send); box.setAttribute('aria-label', t.title);
+    note.textContent = t.note;
+    log.textContent = '';
+    bubble('assistant', t.hi);
+    msgs.forEach(m => bubble(m.role, m.content));
+    chips.textContent = '';
+    if (!msgs.length) t.q.forEach(q => { const c = el('button', null, q); c.type = 'button'; c.addEventListener('click', () => ask(q)); chips.appendChild(c); });
+  };
+
+  let busy = false;
+  const ask = async q => {
+    q = String(q || '').trim(); if (!q || busy) return;
+    busy = true; chips.textContent = ''; input.value = ''; input.style.height = '';
+    msgs.push({ role: 'user', content: q.slice(0, 1000) }); save(); bubble('user', q);
+    const wait = bubble('assistant', T[lang()].busy); wait.classList.add('is-busy');
+    let reply = '';
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 30000);
+    try {
+      const r = await fetch(window.TE_API + '/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: lang(), messages: msgs.slice(-12) }), signal: ctrl.signal });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.reply) reply = j.reply;
+    } catch (e) { /* valt terug op de foutmelding */ } finally { clearTimeout(timer); }
+    wait.remove();
+    if (reply) { msgs.push({ role: 'assistant', content: reply }); save(); bubble('assistant', reply); }
+    else { msgs.pop(); save(); bubble('assistant', T[lang()].err); }
+    busy = false; input.focus();
+  };
+
+  const open = () => { render(); box.hidden = false; root.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); setTimeout(() => input.focus(), 50); };
+  const close = () => { box.hidden = true; root.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); };
+  btn.addEventListener('click', () => (box.hidden ? open() : close()));
+  x.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
+  form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(input.value); } });
+  input.addEventListener('input', () => { input.style.height = ''; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; });
+  render();
+  /* pas tonen als de chat op de server aan staat (ANTHROPIC_API_KEY ingevuld in Railway) */
+  root.hidden = true;
+  let on = null; try { on = sessionStorage.getItem('te_chat_on'); } catch (e) {}
+  if (on === '1') root.hidden = false;
+  else if (on !== '0') fetch(window.TE_API + '/health').then(r => r.json()).then(j => {
+    try { sessionStorage.setItem('te_chat_on', j && j.chat ? '1' : '0'); } catch (e) {}
+    if (j && j.chat) root.hidden = false;
+  }).catch(() => {});
+  /* boven de koopbalk op de productpagina blijven */
+  const bar = document.getElementById('buybar');
+  if (bar) new MutationObserver(() => root.classList.toggle('is-up', bar.classList.contains('show'))).observe(bar, { attributes: true, attributeFilter: ['class'] });
+})();

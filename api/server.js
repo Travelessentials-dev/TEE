@@ -4,6 +4,7 @@
      POST /contact    { name, email, order, subject, message, lang }
      POST /b2b        { company, name, email, phone, kit, qty, message, lang }
      POST /retour     { bestelnummer, producten, besteld_op, ontvangen_op, naam, email, adres, reden, lang }
+     POST /chat       { messages: [{ role: 'user'|'assistant', content }], lang }   de chatbot op de website
      GET  /health     controle: staat de server aan en zijn de variabelen ingevuld?
    De Resend-sleutel staat alleen hier, als omgevingsvariabele, nooit in de browser.
 
@@ -15,8 +16,12 @@
      RESEND_SEGMENT_ID  optioneel: de lijst waarin nieuwsbriefcontacten komen (anders de eerste lijst)
      PROMO_CODE         optioneel: code in de welkomstmail (standaard WELKOM10)
      PROMO_PCT          optioneel: percentage in de welkomstmail (standaard 10)
-     ALLOWED_ORIGINS    optioneel: extra toegestane sites, gescheiden door komma's */
+     ALLOWED_ORIGINS    optioneel: extra toegestane sites, gescheiden door komma's
+     ANTHROPIC_API_KEY  verplicht voor de chatbot (console.anthropic.com); zonder sleutel verwijst de chat naar e-mail
+     CHAT_MODEL         optioneel: het Claude-model voor de chatbot (standaard claude-haiku-5-5)
+   Wat de chatbot weet, staat in kennis.js. */
 const http = require('http');
+const KENNIS = require('./kennis');
 
 const KEY = process.env.RESEND_API_KEY || '';
 const FROM = process.env.RESEND_FROM || '';
@@ -24,6 +29,8 @@ const TO = process.env.CONTACT_TO || 'contact@travelessentials.shop';
 const CODE = process.env.PROMO_CODE || 'WELKOM10';
 const PCT = process.env.PROMO_PCT || '10';
 const SITE = 'https://www.travelessentials.shop';
+const AI_KEY = process.env.ANTHROPIC_API_KEY || '';
+const AI_MODEL = process.env.CHAT_MODEL || 'claude-haiku-5-5';
 const ORIGINS = new Set([SITE, 'https://travelessentials.shop', 'https://travel-essentials-production.up.railway.app']
   .concat((process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)));
 const okOrigin = o => ORIGINS.has(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o || '');
@@ -100,6 +107,51 @@ const limited = key => {
   return list.length > 5;
 };
 
+/* de chat mag vaker: maximaal 30 berichten per 10 minuten per IP */
+const chatHits = new Map();
+const chatLimited = key => {
+  const now = Date.now(), list = (chatHits.get(key) || []).filter(t => now - t < 6e5);
+  list.push(now); chatHits.set(key, list);
+  if (chatHits.size > 5000) chatHits.clear();
+  return list.length > 30;
+};
+
+const SYSTEM = `Je bent de klantenservice-assistent van TravelEssentials, op de website travelessentials.shop.
+Je helpt bezoekers met vragen over de kits, de inhoud, prijzen, bestellen, verzending, retourneren en de regels voor handbagage.
+
+Regels:
+- Antwoord in de taal waarin de bezoeker schrijft (Nederlands, Engels, Frans of een andere taal).
+- Antwoord kort en vriendelijk: meestal 1 tot 4 zinnen, of een korte opsomming als iemand naar de inhoud vraagt. Spreek de bezoeker aan met "je" (Engels: "you", Frans: "vous").
+- Gebruik alleen de informatie hieronder. Verzin nooit prijzen, producten, kortingscodes, levertijden of voorwaarden die er niet staan.
+- Je kan geen bestellingen opzoeken, wijzigen of annuleren en hebt geen toegang tot klantgegevens. Bij vragen over een specifieke bestelling, een probleem met een pakket of iets wat je niet weet: verwijs naar het contactformulier https://www.travelessentials.shop/contact.html of contact@travelessentials.shop, en vraag hen hun bestelnummer te vermelden.
+- Help de bezoeker kiezen: vraag desnoods kort voor wie de kit is en hoe lang ze weg zijn, en raad dan een kit of duo aan met een link naar https://www.travelessentials.shop/shop.html.
+- Geef geen medisch advies (bv. over huidproblemen of allergieën): verwijs voor ingrediënten naar contact@travelessentials.shop en voor medische vragen naar een arts of apotheker.
+- Over regels op luchthavens: geef de algemene regel en zeg erbij dat de bezoeker de regels van zijn luchthaven of luchtvaartmaatschappij best nakijkt.
+- Vragen die niets met TravelEssentials of reizen te maken hebben, beantwoord je niet: zeg vriendelijk dat je alleen helpt met vragen over TravelEssentials.
+- Vraag nooit naar betaalgegevens, wachtwoorden of andere gevoelige gegevens.
+- Schrijf platte tekst. Gebruik geen markdown-koppen of vette tekst; een opsomming met "- " mag. Zet links voluit.
+
+Informatie over TravelEssentials:
+${KENNIS}`;
+
+const chat = async b => {
+  const list = Array.isArray(b.messages) ? b.messages.slice(-12) : [];
+  const messages = list
+    .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+    .map(m => ({ role: m.role, content: m.content.trim().slice(0, 1500) }));
+  while (messages.length && messages[0].role !== 'user') messages.shift();
+  if (!messages.length || messages[messages.length - 1].role !== 'user') return [400, { error: 'messages' }];
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'x-api-key': AI_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+    body: JSON.stringify({ model: AI_MODEL, max_tokens: 600, system: SYSTEM, messages })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { console.error('anthropic', r.status, JSON.stringify(j).slice(0, 500)); return [502, { error: 'ai' }]; }
+  const reply = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n').trim();
+  return reply ? [200, { ok: true, reply }] : [502, { error: 'ai' }];
+};
+
 const send = (res, code, obj, origin) => {
   const h = { 'Content-Type': 'application/json', Vary: 'Origin' };
   if (okOrigin(origin)) { h['Access-Control-Allow-Origin'] = origin; h['Access-Control-Allow-Methods'] = 'POST, OPTIONS'; h['Access-Control-Allow-Headers'] = 'Content-Type'; h['Access-Control-Max-Age'] = '86400'; }
@@ -158,7 +210,21 @@ const ROUTES = {
 http.createServer(async (req, res) => {
   const origin = req.headers.origin || '';
   const path = req.url.split('?')[0];
-  if (req.method === 'GET' && (path === '/' || path === '/health')) return send(res, 200, { ok: true, resend: !!KEY, from: !!FROM, to: TO }, origin);
+  if (req.method === 'GET' && (path === '/' || path === '/health')) return send(res, 200, { ok: true, resend: !!KEY, from: !!FROM, to: TO, chat: !!AI_KEY }, origin);
+  if (path === '/chat') {
+    if (req.method === 'OPTIONS') return send(res, okOrigin(origin) ? 204 : 403, null, origin);
+    if (req.method !== 'POST') return send(res, 405, { error: 'method' }, origin);
+    if (!okOrigin(origin)) return send(res, 403, { error: 'origin' }, origin);
+    if (!AI_KEY) return send(res, 503, { error: 'not_configured' }, origin);
+    const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+    if (chatLimited(ip)) return send(res, 429, { error: 'slow_down' }, origin);
+    let raw = '';
+    for await (const c of req) { raw += c; if (raw.length > 30000) return send(res, 413, { error: 'too_large' }, origin); }
+    let b; try { b = JSON.parse(raw); } catch (e) { return send(res, 400, { error: 'json' }, origin); }
+    if (!b || typeof b !== 'object') return send(res, 400, { error: 'json' }, origin);
+    try { const [code, body] = await chat(b); return send(res, code, body, origin); }
+    catch (e) { console.error('/chat', e.message); return send(res, 502, { error: 'ai' }, origin); }
+  }
   const route = Object.prototype.hasOwnProperty.call(ROUTES, path) && ROUTES[path];
   if (!route) return send(res, 404, { error: 'not_found' }, origin);
   if (req.method === 'OPTIONS') return send(res, okOrigin(origin) ? 204 : 403, null, origin);
