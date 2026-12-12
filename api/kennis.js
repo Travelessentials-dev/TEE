@@ -88,8 +88,12 @@ Vliegreis of vakantie, weekend weg of citytrip, festival of kamp, gym en zwembad
 - Een deostick is vast en mag los in je tas; een spray of roller gaat in het zakje.
 - Medicatie die je tijdens de reis nodig hebt en babyvoeding mogen meestal in grotere hoeveelheden mee. Neem een voorschrift of attest mee. De regels kunnen per luchthaven verschillen: check altijd je luchthaven.
 
-# In de winkel
-- Onze kits liggen in de winkel bij AD Delhaize Zwijnaarde, Oudenaardsesteenweg 80, 9052 Zwijnaarde (Gent).
+# In de winkel (verkooppunten)
+- AD Delhaize Zwijnaarde, Oudenaardsesteenweg 80, 9052 Zwijnaarde (Gent): alle 4 kits op een eigen display.
+- Delhaize Knokke, Kustlaan 34, 8300 Knokke-Heist.
+- 't klein salon, Regenboog, 9030 Mariakerke (Gent).
+- Overzicht met routebeschrijving: https://www.travelessentials.shop/verkooppunten.html
+- Het aanbod in de winkel kan wisselen; in de webshop zijn alle kits altijd te koop.
 
 # Voor bedrijven
 - Grotere aantallen (eindejaarsgeschenken, personeel, hotels, evenementen, winkels): aanvraag via https://www.travelessentials.shop/b2b.html.

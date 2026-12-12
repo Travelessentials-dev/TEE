@@ -94,6 +94,7 @@
     'In de trein': 'On the train', 'Aan zee': 'By the sea', 'Bekijk alle kits': 'See all kits', 'Reiskit op een rots aan zee': 'Travel kit on a rock by the sea',
     'Man houdt een TravelEssentials-reiskit omhoog bij zonsondergang aan zee': 'Man holding up a TravelEssentials kit at sunset by the sea',
     'Reiskit van TravelEssentials in een bak bij de security, naast een handtas': 'TravelEssentials kit in a security tray, next to a handbag',
+    'Ook in de winkel': 'Also in store', 'Neem je kit gewoon mee': 'Just grab your kit', 'Liever eerst zien en vastnemen? Onze kits liggen ook in de winkel. Je vindt ze hier:': 'Rather see and hold one first? Our kits are also in store. You will find them here:', 'Alle verkooppunten': 'All stores', 'Supermarkt': 'Supermarket', 'Salon': 'Salon', 'Route': 'Directions', 'Verkooppunten': 'Where to buy', '9052 Zwijnaarde (Gent)': '9052 Zwijnaarde (Ghent)', '9030 Mariakerke (Gent)': '9030 Mariakerke (Ghent)',
     'Onderweg': 'On the road', 'Uit je tas, in de bak, klaar': 'Out of your bag, into the tray, done',
     'Bij de security hoef je niets uit te pakken of bij elkaar te zoeken. Alles zit al in een doorzichtige tas, dus je legt hem in de bak en loopt door.': 'At security there is nothing to unpack or gather up. Everything is already in a clear bag, so you put it in the tray and walk on.',
     'Doorzichtig': 'Clear', 'Iedereen ziet in één blik wat erin zit.': 'Anyone can see at a glance what is inside.',
@@ -508,7 +509,7 @@
     document.documentElement.lang = 'fr';   // scripts render English until the French list is in
     window.TE_I18N_FR = start;
     const sc = document.createElement('script');
-    sc.src = ME ? ME.replace(/i18n\.js(\?.*)?$/, 'i18n-fr.js?v=20261207a') : 'assets/i18n-fr.js?v=20261207a';
+    sc.src = ME ? ME.replace(/i18n\.js(\?.*)?$/, 'i18n-fr.js?v=20261212a') : 'assets/i18n-fr.js?v=20261207a';
     document.head.appendChild(sc);
   }
 })();
