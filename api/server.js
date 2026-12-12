@@ -32,7 +32,7 @@ const SITE = 'https://www.travelessentials.shop';
 /* sleutel opschonen: spaties, enters en aanhalingstekens die bij het plakken meekomen */
 const AI_KEY = String(process.env.ANTHROPIC_API_KEY || '').replace(/^[\s"'`]+|[\s"'`]+$/g, '');
 /* alleen de vorm controleren, nooit de sleutel zelf tonen */
-const AI_KEY_SHAPE = !AI_KEY ? 'leeg' : AI_KEY.startsWith('${{') ? 'verwijzing niet opgelost' : AI_KEY.startsWith('sk-ant-api') ? 'ok' : AI_KEY.startsWith('sk-ant-') ? 'geen API-sleutel (sk-ant-api... verwacht)' : 'onbekend formaat';
+const AI_KEY_SHAPE = !AI_KEY ? 'leeg' : AI_KEY.startsWith('${{') ? 'verwijzing niet opgelost' : 'ingevuld';
 const AI_MODEL = process.env.CHAT_MODEL || 'claude-haiku-5-5';
 const ORIGINS = new Set([SITE, 'https://travelessentials.shop', 'https://travel-essentials-production.up.railway.app']
   .concat((process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)));
