@@ -91,7 +91,7 @@ Vliegreis of vakantie, weekend weg of citytrip, festival of kamp, gym en zwembad
 # In de winkel (verkooppunten)
 - AD Delhaize Zwijnaarde, Oudenaardsesteenweg 80, 9052 Zwijnaarde (Gent): alle 4 kits op een eigen display.
 - Delhaize Knokke, Kustlaan 34, 8300 Knokke-Heist.
-- 't klein salon, Regenboog, 9030 Mariakerke (Gent).
+- 't klein salon (kapsalon), Regenboog, 9030 Mariakerke (Gent).
 - Overzicht met routebeschrijving: https://www.travelessentials.shop/verkooppunten.html
 - Het aanbod in de winkel kan wisselen; in de webshop zijn alle kits altijd te koop.
 
