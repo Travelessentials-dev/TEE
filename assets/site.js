@@ -873,11 +873,26 @@ window.TE_post = async (path, data) => {
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-20))); } catch (e) {} };
 
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  /* een link toont een leesbare naam in plaats van het adres met .html */
+  const NAMES = {
+    nl: { '': 'onze website', index: 'onze website', shop: 'de shop', contact: 'het contactformulier', verzending: 'verzending en track & trace', retour: 'het retourformulier', faq: 'de veelgestelde vragen', b2b: 'de pagina voor bedrijven', verkooppunten: 'onze verkooppunten', 'hoe-het-werkt': 'hoe het werkt', 'over-ons': 'over ons', blog: 'onze blog', product: 'de productpagina' },
+    en: { '': 'our website', index: 'our website', shop: 'the shop', contact: 'the contact form', verzending: 'shipping and tracking', retour: 'the returns form', faq: 'the FAQ', b2b: 'the business page', verkooppunten: 'our stores', 'hoe-het-werkt': 'how it works', 'over-ons': 'about us', blog: 'our blog', product: 'the product page' },
+    fr: { '': 'notre site', index: 'notre site', shop: 'la boutique', contact: 'le formulaire de contact', verzending: 'la livraison et le suivi', retour: 'le formulaire de retour', faq: 'la FAQ', b2b: 'la page entreprises', verkooppunten: 'nos points de vente', 'hoe-het-werkt': 'comment ça marche', 'over-ons': 'à propos', blog: 'notre blog', product: 'la page produit' }
+  };
+  const label = url => {
+    const m = url.match(/^https?:\/\/(?:www\.)?travelessentials\.shop\/?([^?#]*)/i);
+    if (!m) return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+    const page = m[1].replace(/\.html$/i, '').replace(/\/$/, '');
+    const n = NAMES[lang()] || NAMES.nl;
+    if (n[page] != null) return n[page];
+    if (/^blog-/.test(page)) return n.blog;
+    return 'travelessentials.shop' + (page ? '/' + page : '');
+  };
   /* tekst veilig tonen, met klikbare links */
   const fill = (node, text) => {
     node.textContent = '';
     String(text).split(/(https?:\/\/[^\s<>()]+[^\s<>().,!?;:])/g).forEach((part, i) => {
-      if (i % 2) { const a = el('a', null, part.replace(/^https:\/\/www\.travelessentials\.shop\//, '')); a.href = part; if (!/travelessentials\.shop/.test(part)) { a.target = '_blank'; a.rel = 'noopener'; } node.appendChild(a); }
+      if (i % 2) { const a = el('a', null, label(part)); a.href = part; if (!/travelessentials\.shop/.test(part)) { a.target = '_blank'; a.rel = 'noopener'; } node.appendChild(a); }
       else node.appendChild(document.createTextNode(part));
     });
   };
