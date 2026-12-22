@@ -979,6 +979,8 @@ window.TE_post = async (path, data) => {
     $c.push(['do', 'message:send', ['text', (laatste ? laatste.content : 'Ik wil graag een medewerker spreken.') + (gesprek ? '\n\n— Gesprek met de chatbot (' + page + ') —\n' + gesprek : '')]]);
     box.hidden = true; root.classList.remove('is-open'); root.hidden = true;
     document.body.classList.add('te-live'); $c.push(['do', 'chat:show']); $c.push(['do', 'chat:open']);
+    const welkom = { nl: 'TravelEssentials · Bedankt voor je bericht! We antwoorden zo snel mogelijk, meestal binnen het uur.', en: 'TravelEssentials · Thanks for your message! We reply as soon as we can, usually within the hour.', fr: 'TravelEssentials · Merci pour votre message ! Nous répondons au plus vite, généralement dans l’heure.' };
+    setTimeout(() => $c.push(['do', 'message:show', ['text', welkom[lang()] || welkom.nl]]), 1200);
   };
   live.addEventListener('click', toHuman);
   /* loopt er al een gesprek met een medewerker, laad Crisp dan stil zodat antwoorden binnenkomen */
