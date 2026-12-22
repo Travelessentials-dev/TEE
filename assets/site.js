@@ -4,6 +4,8 @@
    Vul hieronder het adres van de API-dienst op Railway in (Settings > Networking > domein), zonder / op het einde,
    bv. 'https://api-production-1234.up.railway.app'. Leeg = de formulieren openen het e-mailprogramma.
    De Resend-sleutel zelf staat nooit in dit bestand, alleen in Railway. */
+/* Livechat (Crisp): vul hier de Website ID in uit Crisp > Settings > Website settings > Setup instructions. Leeg = uit. */
+window.TE_CRISP_ID = '476d805f-71e5-4e83-8f3d-4ac8be032610';
 window.TE_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://api-production-45cd3a7e.up.railway.app';
 /* verstuurt een formulier naar de API; gooit een fout als dat niet lukt (dan valt het formulier terug op e-mail) */
 window.TE_post = async (path, data) => {
@@ -862,9 +864,9 @@ window.TE_post = async (path, data) => {
 (() => {
   if (!window.TE_API || document.querySelector('.tchat')) return;
   const T = {
-    nl: { open: 'Stel je vraag', title: 'Vragen? We helpen je meteen', sub: 'Automatische assistent · antwoordt direct', hi: 'Hoi! Ik help je graag met vragen over onze kits, de inhoud, verzending, retour of wat er mee mag in je handbagage. Wat wil je weten?', ph: 'Typ je vraag…', send: 'Verstuur', close: 'Sluiten', busy: 'Even denken…', err: 'Sorry, dat lukt nu even niet. Stuur je vraag via het contactformulier: https://www.travelessentials.shop/contact.html', note: 'Automatische antwoorden. Voor je bestelling: contactformulier.', q: ['Wat zit er in Her Premium?', 'Mag de kit mee in de handbagage?', 'Wanneer wordt mijn bestelling verzonden?'] },
-    en: { open: 'Ask a question', title: 'Questions? We help right away', sub: 'Automatic assistant · answers instantly', hi: 'Hi! I am happy to help with questions about our kits, what is inside, shipping, returns or what you can take in your hand luggage. What would you like to know?', ph: 'Type your question…', send: 'Send', close: 'Close', busy: 'Thinking…', err: 'Sorry, that does not work right now. Please send your question through the contact form: https://www.travelessentials.shop/contact.html', note: 'Automatic answers. About your order: contact form.', q: ['What is in Her Premium?', 'Can the kit go in hand luggage?', 'When will my order ship?'] },
-    fr: { open: 'Posez votre question', title: 'Des questions ? On vous aide tout de suite', sub: 'Assistant automatique · répond immédiatement', hi: 'Bonjour ! Je réponds volontiers à vos questions sur nos trousses, leur contenu, la livraison, les retours ou ce que vous pouvez emporter en cabine. Que souhaitez-vous savoir ?', ph: 'Tapez votre question…', send: 'Envoyer', close: 'Fermer', busy: 'Un instant…', err: 'Désolé, cela ne fonctionne pas pour le moment. Envoyez votre question via le formulaire de contact : https://www.travelessentials.shop/contact.html', note: 'Réponses automatiques. Pour votre commande : formulaire de contact.', q: ['Que contient Her Premium ?', 'La trousse est-elle autorisée en cabine ?', 'Quand ma commande sera-t-elle expédiée ?'] }
+    nl: { open: 'Stel je vraag', title: 'Vragen? We helpen je meteen', sub: 'Automatische assistent · antwoordt direct', hi: 'Hoi! Ik help je graag met vragen over onze kits, de inhoud, verzending, retour of wat er mee mag in je handbagage. Wat wil je weten?', ph: 'Typ je vraag…', send: 'Verstuur', close: 'Sluiten', busy: 'Even denken…', err: 'Sorry, dat lukt nu even niet. Stuur je vraag via het contactformulier: https://www.travelessentials.shop/contact.html', note: 'De assistent antwoordt automatisch. Liever een mens? Klik hierboven.', human: 'Chat met een medewerker', humanOn: 'Je gesprek gaat naar ons team. We antwoorden hier in de chat, en je krijgt ook een melding als je het venster sluit.', q: ['Wat zit er in Her Premium?', 'Mag de kit mee in de handbagage?', 'Wanneer wordt mijn bestelling verzonden?'] },
+    en: { open: 'Ask a question', title: 'Questions? We help right away', sub: 'Automatic assistant · answers instantly', hi: 'Hi! I am happy to help with questions about our kits, what is inside, shipping, returns or what you can take in your hand luggage. What would you like to know?', ph: 'Type your question…', send: 'Send', close: 'Close', busy: 'Thinking…', err: 'Sorry, that does not work right now. Please send your question through the contact form: https://www.travelessentials.shop/contact.html', note: 'The assistant answers automatically. Prefer a person? Click above.', human: 'Chat with our team', humanOn: 'Your conversation goes to our team. We reply here in the chat.', q: ['What is in Her Premium?', 'Can the kit go in hand luggage?', 'When will my order ship?'] },
+    fr: { open: 'Posez votre question', title: 'Des questions ? On vous aide tout de suite', sub: 'Assistant automatique · répond immédiatement', hi: 'Bonjour ! Je réponds volontiers à vos questions sur nos trousses, leur contenu, la livraison, les retours ou ce que vous pouvez emporter en cabine. Que souhaitez-vous savoir ?', ph: 'Tapez votre question…', send: 'Envoyer', close: 'Fermer', busy: 'Un instant…', err: 'Désolé, cela ne fonctionne pas pour le moment. Envoyez votre question via le formulaire de contact : https://www.travelessentials.shop/contact.html', note: 'L’assistant répond automatiquement. Vous préférez une personne ? Cliquez ci-dessus.', human: 'Parler à notre équipe', humanOn: 'Votre conversation est transmise à notre équipe. Nous répondons ici dans le chat.', q: ['Que contient Her Premium ?', 'La trousse est-elle autorisée en cabine ?', 'Quand ma commande sera-t-elle expédiée ?'] }
   };
   const lang = () => { const l = (document.documentElement.lang || 'nl').slice(0, 2); return T[l] ? l : 'nl'; };
   const KEY = 'te_chat';
@@ -913,7 +915,8 @@ window.TE_post = async (path, data) => {
   go.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
   form.append(input, go);
   const note = el('p', 'tchat__note');
-  box.append(head, log, chips, form, note);
+  const live = el('button', 'tchat__live'); live.type = 'button'; live.hidden = !window.TE_CRISP_ID;
+  box.append(head, log, chips, form, live, note);
   root.append(box, btn);
   document.body.appendChild(root);
 
@@ -924,6 +927,7 @@ window.TE_post = async (path, data) => {
     h.textContent = t.title; s.textContent = t.sub; x.setAttribute('aria-label', t.close);
     input.placeholder = t.ph; go.setAttribute('aria-label', t.send); box.setAttribute('aria-label', t.title);
     note.textContent = t.note;
+    live.textContent = t.human;
     log.textContent = '';
     bubble('assistant', t.hi);
     msgs.forEach(m => bubble(m.role, m.content));
@@ -949,6 +953,36 @@ window.TE_post = async (path, data) => {
     else { msgs.pop(); save(); bubble('assistant', T[lang()].err); }
     busy = false; input.focus();
   };
+
+  /* ---- overdracht naar een medewerker via Crisp (inbox + app, ook WhatsApp/Instagram) ---- */
+  let crispReady = null;
+  const loadCrisp = () => crispReady || (crispReady = new Promise(res => {
+    window.$crisp = window.$crisp || []; window.CRISP_WEBSITE_ID = window.TE_CRISP_ID;
+    window.CRISP_RUNTIME_CONFIG = { locale: lang() };
+    window.$crisp.push(['do', 'chat:hide']);
+    window.$crisp.push(['on', 'chat:closed', () => { window.$crisp.push(['do', 'chat:hide']); root.hidden = false; }]);
+    window.$crisp.push(['on', 'message:received', () => { window.$crisp.push(['do', 'chat:show']); }]);
+    window.$crisp.push(['on', 'session:loaded', () => res()]);
+    const sc = document.createElement('script'); sc.src = 'https://client.crisp.chat/l.js'; sc.async = true; document.head.appendChild(sc);
+    setTimeout(res, 6000);
+  }));
+  const toHuman = async () => {
+    try { localStorage.setItem('te_live', '1'); } catch (e) {}
+    bubble('assistant', T[lang()].humanOn);
+    await loadCrisp();
+    const $c = window.$crisp;
+    const page = document.title.replace(/\s*\|.*$/, '');
+    const gesprek = msgs.map(m => (m.role === 'user' ? 'Klant: ' : 'Bot: ') + m.content).join('\n').slice(-3500);
+    $c.push(['set', 'session:data', [[['pagina', location.pathname + location.search], ['taal', lang()]]]]);
+    $c.push(['set', 'session:segments', [['chatbot']]]);
+    const laatste = [...msgs].reverse().find(m => m.role === 'user');
+    $c.push(['do', 'message:send', ['text', (laatste ? laatste.content : 'Ik wil graag een medewerker spreken.') + (gesprek ? '\n\n— Gesprek met de chatbot (' + page + ') —\n' + gesprek : '')]]);
+    box.hidden = true; root.classList.remove('is-open'); root.hidden = true;
+    $c.push(['do', 'chat:show']); $c.push(['do', 'chat:open']);
+  };
+  live.addEventListener('click', toHuman);
+  /* loopt er al een gesprek met een medewerker, laad Crisp dan stil zodat antwoorden binnenkomen */
+  if (window.TE_CRISP_ID) { let l = null; try { l = localStorage.getItem('te_live'); } catch (e) {} if (l === '1') loadCrisp(); }
 
   const open = () => { render(); box.hidden = false; root.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); setTimeout(() => input.focus(), 50); };
   const close = () => { box.hidden = true; root.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); };

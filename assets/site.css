@@ -959,6 +959,8 @@ html:not([lang="en"]):not([lang="fr"]) .i18n-en{display:none}
   .tchat__form textarea:focus{outline:none;border-color:var(--ink)}
   .tchat__go{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);display:grid;place-items:center;cursor:pointer}
   .tchat__go svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .tchat__live{display:block;margin:0 14px 6px;padding:9px 12px;border:1px solid var(--ink,#111);border-radius:999px;background:#fff;color:var(--ink,#111);font:inherit;font-size:13px;font-weight:600;cursor:pointer;width:calc(100% - 28px)}
+  .tchat__live:hover{background:var(--ink,#111);color:#fff}
   .tchat__note{font-size:11px;color:var(--soft);padding:0 14px 10px;text-align:center}
   @media (max-width:560px){.tchat{right:12px;bottom:12px}.tchat.is-up{bottom:80px}.tchat__btn span{display:none}.tchat__btn{padding:13px}.tchat__box{height:calc(100vh - 100px)}}
   @media print{.tchat{display:none}}
