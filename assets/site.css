@@ -987,3 +987,12 @@ html:not([lang="en"]):not([lang="fr"]) .i18n-en{display:none}
   @media (max-width:900px){.stores__grid{grid-template-columns:1fr;gap:28px}.stores__list{grid-template-columns:1fr}.stores__card{min-height:0}.stores{padding:64px 0}}
 
 body:not(.te-live) .crisp-client{display:none!important}
+/* Crisp-livechat in de stijl van de shop: zwarte kop, zandkleurige achtergrond, Figtree */
+.crisp-client .cc-1wrj8 *:not(svg):not(path),.crisp-client .cc-1gqe7 *:not(svg):not(path),.crisp-client .cc-15na2 *:not(svg):not(path){font-family:var(--body)!important}
+.crisp-client .cc-1wrj8{background:#111!important}
+.crisp-client .cc-1wrj8 *{color:#fff!important}
+.crisp-client .cc-1wrj8::before,.crisp-client .cc-1wrj8::after{display:none!important}
+.crisp-client .cc-7mjuy::after{background:#111!important}
+.crisp-client .cc-1wrj8 .cc-yxx3e,.crisp-client .cc-1wrj8 .cc-11ezr,.crisp-client .cc-1wrj8 .cc-1p6x7{background-color:#fff!important}
+.crisp-client .cc-1wrj8 .cc-1i6ai{background-color:rgba(255,255,255,.12)!important}
+.crisp-client .cc-1gqe7{background:var(--sand)!important}

@@ -959,6 +959,7 @@ window.TE_post = async (path, data) => {
   const loadCrisp = () => crispReady || (crispReady = new Promise(res => {
     window.$crisp = window.$crisp || []; window.CRISP_WEBSITE_ID = window.TE_CRISP_ID;
     window.CRISP_RUNTIME_CONFIG = { locale: lang() };
+    window.$crisp.push(['config', 'color:theme', ['black']]);
     /* het Crisp-bolletje blijft verborgen (css) tot de klant een medewerker vraagt of een antwoord krijgt */
     window.$crisp.push(['on', 'chat:closed', () => { document.body.classList.remove('te-live'); root.hidden = false; }]);
     window.$crisp.push(['on', 'message:received', () => { document.body.classList.add('te-live'); }]);
