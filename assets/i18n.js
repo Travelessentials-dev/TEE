@@ -98,7 +98,7 @@
     'Onderweg': 'On the road', 'Uit je tas, in de bak, klaar': 'Out of your bag, into the tray, done',
     'Bij de security hoef je niets uit te pakken of bij elkaar te zoeken. Alles zit al in een doorzichtige tas, dus je legt hem in de bak en loopt door.': 'At security there is nothing to unpack or gather up. Everything is already in a clear bag, so you put it in the tray and walk on.',
     'Doorzichtig': 'Clear', 'Iedereen ziet in één blik wat erin zit.': 'Anyone can see at a glance what is inside.',
-    'Reisformaat': 'Travel size', 'Flesjes en tubes klaar voor je handbagage.': 'Bottles and tubes ready for your hand luggage.',
+    'Reisformaat': 'Travel size', 'Colgate · roze': 'Colgate · pink', 'Flesjes en tubes klaar voor je handbagage.': 'Bottles and tubes ready for your hand luggage.',
     'Overal mee': 'Take it anywhere', 'Vliegtuig, trein of weekendje weg.': 'Plane, train or a weekend away.',
     'Reiskit op een tafeltje in de trein': 'Travel kit on a train table',
     'Gevulde reiskit op een tafeltje in de trein': 'Filled travel kit on a train table',
@@ -509,7 +509,7 @@
     document.documentElement.lang = 'fr';   // scripts render English until the French list is in
     window.TE_I18N_FR = start;
     const sc = document.createElement('script');
-    sc.src = ME ? ME.replace(/i18n\.js(\?.*)?$/, 'i18n-fr.js?v=20261212b') : 'assets/i18n-fr.js?v=20261207a';
+    sc.src = ME ? ME.replace(/i18n\.js(\?.*)?$/, 'i18n-fr.js?v=20261222a') : 'assets/i18n-fr.js?v=20261207a';
     document.head.appendChild(sc);
   }
 })();

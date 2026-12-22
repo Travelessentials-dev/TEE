@@ -22,7 +22,7 @@ module.exports = `
 - Shampoo: Schauma Superfruit & Glanz, 100 ml
 - Conditioner: Today Repair, 100 ml
 - Make-up remover: Garnier Micellair All-in-1, 50 ml
-- Tandenborstel: Colgate
+- Tandenborstel: Colgate, roze
 - Tandpasta: Total Action, 20 g
 - Deodorant: Powerstick, 79 g (stick)
 - Scheermes voor onderweg
