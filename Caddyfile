@@ -29,7 +29,7 @@
 	}
 
 	# Pagina's altijd opnieuw controleren bij de server, zodat bezoekers meteen de nieuwste versie zien
-	@pages path / *.html *.xml *.txt
+	@pages not path *.webp *.jpg *.jpeg *.png *.svg *.ico *.css *.js *.pdf
 	header @pages Cache-Control "no-cache"
 
 	# Foto's, css en js mogen een uur bewaard worden (css en js hebben een ?v=-versienummer)
