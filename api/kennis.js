@@ -5,7 +5,7 @@ module.exports = `
 - Jong Belgisch bedrijf uit Ingelmunster (West-Vlaanderen), opgericht door Wajdi en Fauve.
 - We verkopen doorzichtige toilettassen die al gevuld zijn met verzorging van gekende merken in reisformaat.
 - Alle vloeistoffen zijn 100 ml of minder: de kit mag zo mee in de handbagage. De tas is herbruikbaar.
-- Website: https://www.travelessentials.shop · e-mail: contact@travelessentials.shop · Instagram en TikTok: @travelessentials_worldwide
+- Website: https://www.travelessentials.shop · e-mail: contact@travelessentials.shop · Instagram: @travelessentials_worldwide · TikTok: @travelessentials.shop
 
 # De 4 kits (prijzen incl. btw)
 ## His Essentials · €24,95 · 8 producten · de basis voor hem, voor een weekend of citytrip
