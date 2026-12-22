@@ -996,3 +996,7 @@ html body .crisp-client .cc-7mjuy::after{background:#111!important}
 html body .crisp-client .cc-1wrj8 .cc-yxx3e,html body .crisp-client .cc-1wrj8 .cc-11ezr,html body .crisp-client .cc-1wrj8 .cc-1p6x7{background-color:#fff!important}
 html body .crisp-client .cc-1wrj8 .cc-1i6ai{background-color:rgba(255,255,255,.12)!important}
 html body .crisp-client .cc-1gqe7{background:var(--sand)!important}
+/* pagina's met een eigen Franse versie (juridische pagina's) */
+html:not([lang="fr"]) .i18n-fr{display:none}
+html[lang="fr"] .i18n-notfr{display:none}
+html[lang="en"] .legal__toc nav.i18n-nl,html[lang="fr"] .legal__toc nav.i18n-nl,html:not([lang="en"]):not([lang="fr"]) .legal__toc nav.i18n-en,html:not([lang="fr"]) .legal__toc nav.i18n-fr,html[lang="fr"] .legal__toc nav.i18n-notfr{display:none}

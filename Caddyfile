@@ -38,6 +38,10 @@
 
 	encode gzip zstd
 
+	# productpagina: titel, beschrijving en deelfoto per kit al op de server invullen (voor WhatsApp, Facebook en Google)
+	@tpl path /product.html
+	templates @tpl
+
 	try_files {path} {path}.html {path}/index.html
 
 	file_server {

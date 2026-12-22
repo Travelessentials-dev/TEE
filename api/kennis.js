@@ -6,6 +6,7 @@ module.exports = `
 - We verkopen doorzichtige toilettassen die al gevuld zijn met verzorging van gekende merken in reisformaat.
 - Alle vloeistoffen zijn 100 ml of minder: de kit mag zo mee in de handbagage. De tas is herbruikbaar.
 - Website: https://www.travelessentials.shop · e-mail: contact@travelessentials.shop · Instagram: @travelessentials_worldwide · TikTok: @travelessentials.shop
+- Adres: Oostrozebekestraat 196, 8770 Ingelmunster · btw-nummer BE 1041.075.957 · telefoon: +32 492 94 22 08
 
 # De 4 kits (prijzen incl. btw)
 ## His Essentials · €24,95 · 8 producten · de basis voor hem, voor een weekend of citytrip
@@ -60,10 +61,10 @@ module.exports = `
 Essentials is je dagelijkse verzorging. Premium is de meest complete set, met extra's zoals crème, mondspoelwater en (bij Her Premium) OGX-haarverzorging, bodylotion en wattenschijfjes; bij His Premium aparte shampoo en douchegel plus aftershave.
 
 # Duo's (2 kits samen)
-- The Travel Couple (Her + His Essentials): €51,90
-- The Premium Couple (Her + His Premium): €59,90 in plaats van €62,90
-- His Essentials Duo (2× His Essentials, voor twee vrienden): €45,90
-- Her Premium Duo (2× Her Premium, voor vriendinnen of moeder en dochter): €64,95 in plaats van €69,95 (€14,95 korting op 2 losse)
+- The Travel Couple (Her + His Essentials): €51,90 in plaats van €54,90 (€3 korting op 2 losse)
+- The Premium Couple (Her + His Premium): €59,90 in plaats van €74,90 (€15 korting op 2 losse)
+- His Essentials Duo (2× His Essentials, voor twee vrienden): €45,90 in plaats van €49,90 (€4 korting op 2 losse)
+- Her Premium Duo (2× Her Premium, voor vriendinnen of moeder en dochter): €64,95 in plaats van €79,90 (€14,95 korting op 2 losse)
 Je kan ook 2 of 3 losse kits tegelijk bestellen en zelf combineren.
 
 # Waarvoor gebruiken klanten de kit?

@@ -25,7 +25,7 @@ window.TE_post = async (path, data) => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const euro = c => '€' + (c / 100).toFixed(2).replace('.', ',');
-  const FREE_SHIP = 5000;
+  const FREE_SHIP = 5000, SHIP_COST = 500;
 
   /* ---------- announcement ---------- */
   const annMsg = $('#annMsg');
@@ -87,6 +87,8 @@ window.TE_post = async (path, data) => {
     'his-duo': { h: 'his-essentials-duo', v: '59026684772700' },
     'her-premium-duo': { h: 'her-premium-duo', v: '59026439274844' }
   };
+  /* uit welke losse kits een duo bestaat */
+  const DUO_OF = { 'travel-couple': ['her', 'him'], 'premium-couple': ['her-premium', 'his-premium'], 'his-duo': ['him', 'him'], 'her-premium-duo': ['her-premium', 'her-premium'] };
   /* 2 losse kits die in Shopify als één duo-product (met korting) bestaan */
   const PACK_AS = { 'her-premium': { 2: 'her-premium-duo' } };
   const gql = (query, variables) => fetch(`https://${SHOP.domain}/api/${SHOP.api}/graphql.json`, {
@@ -113,6 +115,11 @@ window.TE_post = async (path, data) => {
           if (!kit || !v) return;
           const price = cents(v.price), was = cents(v.compareAtPrice);
           out[kit] = { id: v.id, price, was: was > price ? was : 0, ok: p.availableForSale && v.availableForSale };
+        });
+        /* van-prijs van een duo = de losse kits samen (zo klopt de korting altijd met de huidige prijzen) */
+        Object.entries(DUO_OF).forEach(([duo, parts]) => {
+          const sum = parts.reduce((t, k) => t + (out[k] ? out[k].price : 0), 0);
+          if (out[duo] && parts.every(k => out[k] && out[k].price)) out[duo].was = sum > out[duo].price ? sum : 0;
         });
         /* een kit die niet (meer) in het Headless-kanaal staat, is niet te koop */
         Object.keys(KITS).forEach(k => { if (!out[k]) out[k] = { id: '', price: 0, was: 0, ok: false }; });
@@ -141,6 +148,10 @@ window.TE_post = async (path, data) => {
   };
 
   /* ---------- cart ---------- */
+  /* hoofdfoto per kit in de winkelmand (ook voor manden die eerder bewaard werden) */
+  const KIT_IMG = { 'her': 'IMG_8708', 'him': 'IMG_7633', 'her-premium': 'IMG_8805', 'his-premium': 'IMG_8815', 'travel-couple': 'IMG_7643',
+    'premium-couple': 'IMG_8825', 'his-duo': 'IMG_7657', 'her-premium-duo': 'IMG_7637' };
+  Object.keys(KIT_IMG).forEach(k => { KIT_IMG[k] = 'assets/img/fotos/' + KIT_IMG[k] + '-klein.webp'; });
   const KEY = 'te_cart_v1';
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { cart = []; }
@@ -149,8 +160,8 @@ window.TE_post = async (path, data) => {
   /* duo's in de aanbieding: gebruikt als suggestie in de winkelmand */
   const CDN = 'https://cdn.shopify.com/s/files/1/1043/1964/8092/files/';
   const DEALS = [
-    { id: 'premium-couple', kit: 'premium-couple', name: 'The Premium Couple', variant: 'Duo-deal · 2 kits', price: 5990, was: 6290, img: CDN + 'shopify_set_3-2-2.webp' },
-    { id: 'her-premium-duo', kit: 'her-premium-duo', name: 'Her Premium Duo', variant: 'Duo-deal · 2 kits', price: 6495, was: 6995, img: CDN + 'transparante_toilettas_in_warme_badkamerzon.webp' }
+    { id: 'premium-couple', kit: 'premium-couple', name: 'The Premium Couple', variant: 'Duo-deal · 2 kits', price: 5990, was: 7490, img: 'assets/img/fotos/IMG_8825-klein.webp' },
+    { id: 'her-premium-duo', kit: 'her-premium-duo', name: 'Her Premium Duo', variant: 'Duo-deal · 2 kits', price: 6495, was: 7990, img: 'assets/img/fotos/IMG_7637-klein.webp' }
   ];
 
   const render = () => {
@@ -166,7 +177,7 @@ window.TE_post = async (path, data) => {
     $('.ship').classList.toggle('ship--free', total >= FREE_SHIP);
     $('#cartItems').innerHTML = cart.length ? cart.map((i, idx) => `
       <li class="ci">
-        <a class="ci__img" href="${i.kit ? 'product.html?kit=' + i.kit : 'index.html#aanbod'}"><img src="${i.img}" alt=""></a>
+        <a class="ci__img" href="${i.kit ? 'product.html?kit=' + i.kit : 'index.html#aanbod'}"><img src="${KIT_IMG[i.kit] || i.img}" alt=""></a>
         <div class="ci__info">
           <p class="ci__name">${i.name}</p>
           ${i.variant ? `<p class="ci__var">${i.variant}</p>` : ''}
@@ -182,9 +193,13 @@ window.TE_post = async (path, data) => {
         <button class="ci__rm" data-rm="${idx}" aria-label="Verwijder ${i.name}">×</button>
       </li>`).join('')
       : '<li class="cart__empty"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h28l-2 24H12l-2-24Z"/><path d="M17 16v-3a7 7 0 0 1 14 0v3"/></svg><b>Je winkelmand is nog leeg</b><p>Kies een kit of een duo en vertrek zonder gedoe.</p><a href="index.html#aanbod" class="btn btn--dark">Bekijk het assortiment</a></li>';
-    $('#cartTotal').textContent = euro(total);
+    /* verzending: €5 onder €50, gratis vanaf €50 */
+    const shipCost = cart.length && total < FREE_SHIP ? SHIP_COST : 0;
+    const L2 = (window.TE_LANG || document.documentElement.lang || 'nl').slice(0, 2);
+    $('#cartTotal').textContent = euro(total + shipCost);
     if ($('#cartSub')) $('#cartSub').textContent = euro(total);
-    if ($('#cartShip')) $('#cartShip').innerHTML = total >= FREE_SHIP ? '<b class="free">Gratis</b>' : 'Berekend bij afrekenen';
+    if ($('#cartShip')) $('#cartShip').innerHTML = !shipCost ? `<b class="free">${L2 === 'fr' ? 'Gratuite' : L2 === 'en' ? 'Free' : 'Gratis'}</b>`
+      : `${euro(shipCost)} · <small>${L2 === 'fr' ? `encore ${euro(FREE_SHIP - total)} pour la livraison gratuite` : L2 === 'en' ? `${euro(FREE_SHIP - total)} more for free shipping` : `nog ${euro(FREE_SHIP - total)} tot gratis verzending`}</small>`;
     $('#cartFoot').hidden = !cart.length;
     const up = DEALS.find(d => !d.off && !cart.some(i => i.id === d.id || i.kit === d.kit));
     const upEl = $('#cartUpsell');

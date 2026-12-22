@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:wght@400;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="assets/site.css?v=20261222f">
+<link rel="stylesheet" href="assets/site.css?v=20261222g">
 <link rel="stylesheet" href="assets/pages.css?v=20261203a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.travelessentials.shop/"}, {"@type": "ListItem", "position": 2, "name": "Verkooppunten", "item": "https://www.travelessentials.shop/verkooppunten.html"}]}</script>
 <!-- Meta Pixel: laadt pas nadat de bezoeker "Akkoord" koos in de cookiemelding (assets/site.js) -->
@@ -114,7 +114,7 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
   <div class="wrap foot__pay" aria-label="Betaalmethodes"><img src="assets/img/pay/bancontact.svg" alt="Bancontact" width="38" height="24" loading="lazy"><span class="pay-ideal" role="img" aria-label="iDEAL">iDEAL</span><img src="assets/img/pay/visa.svg" alt="Visa" width="38" height="24" loading="lazy"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="38" height="24" loading="lazy"><img src="assets/img/pay/apple-pay.svg" alt="Apple Pay" width="38" height="24" loading="lazy"></div>
   <div class="wrap foot__bottom">
     <p>© 2026 TravelEssentials</p>
-    <p>Oostrozebekestraat 196, 8770 Ingelmunster · Ondernemingsnr. 1041.075.957</p>
+    <p>Oostrozebekestraat 196, 8770 Ingelmunster · Btw BE 1041.075.957</p>
   </div>
 </footer>
 
@@ -166,41 +166,8 @@ try{if(localStorage.getItem('te_consent')==='yes')tePixel();}catch(e){}
   </div>
 </aside>
 
-<script>
-(() => {
-  /* Trackingpagina's van de vervoerders. PostNL vraagt ook de postcode en het land van de ontvanger. */
-  const URLS = {
-    bpost: c => 'https://track.bpost.cloud/btr/web/#/search?itemCode=' + c + '&lang=' + (document.documentElement.lang === 'fr' ? 'fr' : en() ? 'en' : 'nl'),
-    postnl: (c, zip, cc) => 'https://postnl.nl/tracktrace/?B=' + c + '&P=' + encodeURIComponent(zip) + '&D=' + cc + '&T=C&L=' + (en() ? 'EN' : 'NL'),
-    dhl: c => 'https://www.dhl.com/be-' + (document.documentElement.lang === 'fr' ? 'fr' : en() ? 'en' : 'nl') + '/home/tracking/tracking-parcel.html?submit=1&tracking-id=' + c
-  };
-  const HOME = { bpost: 'https://track.bpost.cloud/btr/web/', postnl: 'https://postnl.nl/tracktrace/', dhl: 'https://www.dhl.com/be-nl/home/tracking.html' };
-  const f = document.getElementById('trackForm'), inp = document.getElementById('tCode'), go = document.getElementById('trackGo'), msg = document.getElementById('trackMsg');
-  const car = document.getElementById('tCarrier'), zip = document.getElementById('tZip'), cc = document.getElementById('tCountry'), pcRow = document.getElementById('tPcRow');
-  const en = () => /^(en|fr)$/.test(document.documentElement.lang);
-  const clean = () => inp.value.replace(/\s+/g, '').toUpperCase();
-  const ok = () => clean().length >= 8 && (car.value !== 'postnl' || zip.value.trim().length >= 4);
-  const sync = () => {
-    pcRow.hidden = car.value !== 'postnl';
-    const c = encodeURIComponent(clean());
-    go.href = c ? URLS[car.value](c, zip.value.replace(/\s+/g, '').toUpperCase(), cc.value) : HOME[car.value];
-    go.setAttribute('aria-disabled', ok() ? 'false' : 'true');
-  };
-  [inp, zip].forEach(el => el.addEventListener('input', () => { msg.textContent = ''; sync(); }));
-  [car, cc].forEach(el => el.addEventListener('change', sync));
-  go.addEventListener('click', e => {
-    if (ok()) return;
-    e.preventDefault(); msg.className = 'form__msg err';
-    msg.textContent = clean().length < 8 ? (en() ? 'Enter the track & trace code from your shipping email.' : 'Vul de track & trace-code uit je verzendmail in.')
-      : (en() ? 'PostNL also needs the postcode of the delivery address.' : 'Voor PostNL heb je ook de postcode van het leveradres nodig.');
-    (clean().length < 8 ? inp : zip).focus();
-  });
-  f.addEventListener('submit', e => { e.preventDefault(); go.click(); });
-  sync();
-})();
-</script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="assets/i18n.js?v=20261222a"></script>
-<script src="assets/site.js?v=20261222f"></script>
+<script src="assets/site.js?v=20261222g"></script>
 </body>
 </html>
