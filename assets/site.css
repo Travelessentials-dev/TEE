@@ -985,3 +985,5 @@ html:not([lang="en"]):not([lang="fr"]) .i18n-en{display:none}
   .stores__photo img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block}
   .stores__photo figcaption{font-size:13px;color:var(--soft);margin-top:8px}
   @media (max-width:900px){.stores__grid{grid-template-columns:1fr;gap:28px}.stores__list{grid-template-columns:1fr}.stores__card{min-height:0}.stores{padding:64px 0}}
+
+body:not(.te-live) .crisp-client{display:none!important}

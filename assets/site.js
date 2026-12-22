@@ -959,12 +959,11 @@ window.TE_post = async (path, data) => {
   const loadCrisp = () => crispReady || (crispReady = new Promise(res => {
     window.$crisp = window.$crisp || []; window.CRISP_WEBSITE_ID = window.TE_CRISP_ID;
     window.CRISP_RUNTIME_CONFIG = { locale: lang() };
-    window.$crisp.push(['do', 'chat:hide']);
-    window.$crisp.push(['on', 'chat:closed', () => { window.$crisp.push(['do', 'chat:hide']); root.hidden = false; }]);
-    window.$crisp.push(['on', 'message:received', () => { window.$crisp.push(['do', 'chat:show']); }]);
-    window.$crisp.push(['on', 'session:loaded', () => res()]);
+    /* het Crisp-bolletje blijft verborgen (css) tot de klant een medewerker vraagt of een antwoord krijgt */
+    window.$crisp.push(['on', 'chat:closed', () => { document.body.classList.remove('te-live'); root.hidden = false; }]);
+    window.$crisp.push(['on', 'message:received', () => { document.body.classList.add('te-live'); }]);
     const sc = document.createElement('script'); sc.src = 'https://client.crisp.chat/l.js'; sc.async = true; document.head.appendChild(sc);
-    setTimeout(res, 6000);
+    res();
   }));
   const toHuman = async () => {
     try { localStorage.setItem('te_live', '1'); } catch (e) {}
@@ -978,7 +977,7 @@ window.TE_post = async (path, data) => {
     const laatste = [...msgs].reverse().find(m => m.role === 'user');
     $c.push(['do', 'message:send', ['text', (laatste ? laatste.content : 'Ik wil graag een medewerker spreken.') + (gesprek ? '\n\n— Gesprek met de chatbot (' + page + ') —\n' + gesprek : '')]]);
     box.hidden = true; root.classList.remove('is-open'); root.hidden = true;
-    $c.push(['do', 'chat:show']); $c.push(['do', 'chat:open']);
+    document.body.classList.add('te-live'); $c.push(['do', 'chat:show']); $c.push(['do', 'chat:open']);
   };
   live.addEventListener('click', toHuman);
   /* loopt er al een gesprek met een medewerker, laad Crisp dan stil zodat antwoorden binnenkomen */
