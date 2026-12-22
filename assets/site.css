@@ -988,11 +988,11 @@ html:not([lang="en"]):not([lang="fr"]) .i18n-en{display:none}
 
 body:not(.te-live) .crisp-client{display:none!important}
 /* Crisp-livechat in de stijl van de shop: zwarte kop, zandkleurige achtergrond, Figtree */
-.crisp-client .cc-1wrj8 *:not(svg):not(path),.crisp-client .cc-1gqe7 *:not(svg):not(path),.crisp-client .cc-15na2 *:not(svg):not(path){font-family:var(--body)!important}
-.crisp-client .cc-1wrj8{background:#111!important}
-.crisp-client .cc-1wrj8 *{color:#fff!important}
-.crisp-client .cc-1wrj8::before,.crisp-client .cc-1wrj8::after{display:none!important}
-.crisp-client .cc-7mjuy::after{background:#111!important}
-.crisp-client .cc-1wrj8 .cc-yxx3e,.crisp-client .cc-1wrj8 .cc-11ezr,.crisp-client .cc-1wrj8 .cc-1p6x7{background-color:#fff!important}
-.crisp-client .cc-1wrj8 .cc-1i6ai{background-color:rgba(255,255,255,.12)!important}
-.crisp-client .cc-1gqe7{background:var(--sand)!important}
+html body .crisp-client .cc-1wrj8 *:not(svg):not(path),html body .crisp-client .cc-1gqe7 *:not(svg):not(path),html body .crisp-client .cc-15na2 *:not(svg):not(path){font-family:var(--body)!important}
+html body .crisp-client .cc-1wrj8{background:#111!important}
+html body .crisp-client .cc-1wrj8 *{color:#fff!important}
+html body .crisp-client .cc-1wrj8::before,html body .crisp-client .cc-1wrj8::after{display:none!important}
+html body .crisp-client .cc-7mjuy::after{background:#111!important}
+html body .crisp-client .cc-1wrj8 .cc-yxx3e,html body .crisp-client .cc-1wrj8 .cc-11ezr,html body .crisp-client .cc-1wrj8 .cc-1p6x7{background-color:#fff!important}
+html body .crisp-client .cc-1wrj8 .cc-1i6ai{background-color:rgba(255,255,255,.12)!important}
+html body .crisp-client .cc-1gqe7{background:var(--sand)!important}
