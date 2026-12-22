@@ -5,7 +5,7 @@
    bv. 'https://api-production-1234.up.railway.app'. Leeg = de formulieren openen het e-mailprogramma.
    De Resend-sleutel zelf staat nooit in dit bestand, alleen in Railway. */
 /* Livechat (Crisp): vul hier de Website ID in uit Crisp > Settings > Website settings > Setup instructions. Leeg = uit. */
-window.TE_CRISP_ID = '476d805f-71e5-4e83-8f3d-4ac8be032610';
+window.TE_CRISP_ID = '3a653783-ce26-422c-8220-ae97974ef7dc';
 window.TE_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://api-production-45cd3a7e.up.railway.app';
 /* verstuurt een formulier naar de API; gooit een fout als dat niet lukt (dan valt het formulier terug op e-mail) */
 window.TE_post = async (path, data) => {
