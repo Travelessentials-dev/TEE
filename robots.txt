@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /kit/
 
 Sitemap: https://www.travelessentials.shop/sitemap.xml

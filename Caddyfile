@@ -38,9 +38,49 @@
 
 	encode gzip zstd
 
-	# productpagina: titel, beschrijving en deelfoto per kit al op de server invullen (voor WhatsApp, Facebook en Google)
-	@tpl path /product.html
-	templates @tpl
+	# productpagina per kit: product.html?kit=X komt uit kit/X.html (zelfde pagina, met titel en deelfoto van die kit)
+	@kitdirect path /kit/*
+	redir @kitdirect /product.html 302
+	@k_her {
+		path /product.html /product
+		query kit=her
+	}
+	rewrite @k_her /kit/her.html
+	@k_him {
+		path /product.html /product
+		query kit=him
+	}
+	rewrite @k_him /kit/him.html
+	@k_her_premium {
+		path /product.html /product
+		query kit=her-premium
+	}
+	rewrite @k_her_premium /kit/her-premium.html
+	@k_his_premium {
+		path /product.html /product
+		query kit=his-premium
+	}
+	rewrite @k_his_premium /kit/his-premium.html
+	@k_travel_couple {
+		path /product.html /product
+		query kit=travel-couple
+	}
+	rewrite @k_travel_couple /kit/travel-couple.html
+	@k_premium_couple {
+		path /product.html /product
+		query kit=premium-couple
+	}
+	rewrite @k_premium_couple /kit/premium-couple.html
+	@k_his_duo {
+		path /product.html /product
+		query kit=his-duo
+	}
+	rewrite @k_his_duo /kit/his-duo.html
+	@k_her_premium_duo {
+		path /product.html /product
+		query kit=her-premium-duo
+	}
+	rewrite @k_her_premium_duo /kit/her-premium-duo.html
 
 	try_files {path} {path}.html {path}/index.html
 
